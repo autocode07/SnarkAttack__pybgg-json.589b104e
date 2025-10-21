@@ -15,7 +15,7 @@ def _personal_pretty_print(elem, indent=0):
         if type(elem) == dict:
             rec_str += "{\n"
             for key, value in elem.items():
-                rec_str += " "*(indent+4)+f"{key}: {_personal_pretty_print(value, indent+4)}\n"
+                rec_str += " "+f"{key}: {_personal_pretty_print(value, indent+4)}\n"
             rec_str += " "*indent+"},"
         elif type(elem) == list:
             rec_str += "[\n"
