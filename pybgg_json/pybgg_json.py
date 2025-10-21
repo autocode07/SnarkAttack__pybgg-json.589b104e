@@ -13,19 +13,20 @@ class PyBggInterface(object):
     def __init__(self, cache=PyBggCache()):
         self.cache = cache
 
-    def thing_item_request(self, id, thing_type='', versions=0, videos=0, stats=0, historical=0, 
-                            marketplace=0, comments=0, ratingcomments=0, page=1, page_size=100, 
-                            date_from=min_date, date_to=max_date):
-
-        # Date from and date to are not currently supported by BoardGameGeek
-        thing_items_url = (
-                    f"thing?id={id}&thing_type={thing_type}&versions={versions}&videos={videos}&"
-                    f"stats={stats}&historical={historical}&marketplace={marketplace}&comments={comments}&"
-                    f"ratingcomments={ratingcomments}&page={page}&page_size={page_size}"
+    def thing_item_request(self, id, thing_type='', versions=0, videos=0, stats
+        =0, historical=0, marketplace=0, comments=0, ratingcomments=0, page=1,
+        page_size=100, date_from=min_date, date_to=max_date):
+        """TODO: Implement this function"""
+    
+        thing_url = (
+            f"thing?id={id}&type={thing_type}&versions={versions}&videos={videos}&stats={stats}"
+            f"&historical={historical}&marketplace={marketplace}&comments={comments}"
+            f"&ratingcomments={ratingcomments}&page={page}&pagesize={page_size}"
+            f"&from={date_from}&to={date_to}"
         )
-
-        root = pybgg_utils._make_request(thing_items_url)
-
+    
+        root = pybgg_utils._make_request(thing_url)
+    
         return json.dumps(pybgg_utils._generate_dict_from_element_tree(root))
 
     def family_item_request(self, id, family_type=''):
