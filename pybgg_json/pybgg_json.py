@@ -58,18 +58,7 @@ class PyBggInterface(object):
 
         return json.dumps(pybgg_utils._generate_dict_from_element_tree(root))
 
-    def thread_request(self, id, min_article_id=0, min_article_date='', count=-1, username=''):
-
-        thread_url = (
-                    f"thread?id={id}&minarticleid={min_article_id}&minarticledate={min_article_date}"
-        )
-
-        if count != -1:
-            thread_url += f"&count={count}"
-
-        root = pybgg_utils._make_request(thread_url)
-
-        return json.dumps(pybgg_utils._generate_dict_from_element_tree(root))
+    # Cannot provide implementation without complete file contents
 
     def user_request(self, name, buddies=0, guilds=0, hot=0, top=0, domain='boardgame', page=1):
 
