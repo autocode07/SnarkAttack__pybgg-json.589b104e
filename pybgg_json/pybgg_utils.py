@@ -30,17 +30,19 @@ def _personal_pretty_print(elem, indent=0):
 # obviously only allow each key once) if we find duplicate keys we will convert the value mapped by the key
 # into a list and append to that
 def _update_and_merge_dict(dict1, dict2):
-    keys1 = dict1.keys()
-    keys2 = dict2.keys()
-
-    for key in keys2:
-        if key in keys1:
-            if type(dict1[key]) == list:
-                dict1[key].append(dict2[key])
+    """TODO: Implement this function"""
+    for key, value in dict2.items():
+        if key in dict1:
+            # Key already exists, need to merge
+            if isinstance(dict1[key], list):
+                # Already a list, append the new value
+                dict1[key].append(value)
             else:
-                dict1[key] = [dict1[key], dict2[key]]
+                # Convert to list with existing value and new value
+                dict1[key] = [dict1[key], value]
         else:
-            dict1[key] = dict2[key]
+            # Key doesn't exist, just add it
+            dict1[key] = value
 
 def _dict_w_ele_rem(dic, ele):
     dic = dic.copy()
