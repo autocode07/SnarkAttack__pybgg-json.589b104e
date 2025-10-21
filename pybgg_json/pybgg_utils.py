@@ -11,7 +11,6 @@ prevent_condense_tags = ['poll', 'result']
 
 
 def _personal_pretty_print(elem, indent=0):
-        rec_str = ""
         if type(elem) == dict:
             rec_str += "{\n"
             for key, value in elem.items():
@@ -25,6 +24,7 @@ def _personal_pretty_print(elem, indent=0):
         else:
             rec_str += elem
         return rec_str
+        rec_str = ""
 
 # BGG results return a lot of xml in repeating tags (like <link>). To ease usage (and because python dicts
 # obviously only allow each key once) if we find duplicate keys we will convert the value mapped by the key
